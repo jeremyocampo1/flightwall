@@ -42,8 +42,8 @@
     z-index: 50;
   }
   #stage {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    padding: 4vh 4vw;
+    position: absolute; top: 0; left: 0; right: 0; bottom: 30vh;
+    padding: 2.8vh 4vw;
     display: -webkit-flex; display: flex;
     -webkit-flex-direction: column; flex-direction: column;
     -webkit-transition: -webkit-transform 2s ease; transition: transform 2s ease;
@@ -55,7 +55,7 @@
     display: -webkit-flex; display: flex;
     -webkit-justify-content: space-between; justify-content: space-between;
     -webkit-align-items: baseline; align-items: baseline;
-    font-size: 4.2vh;
+    font-size: 2.94vh;
     color: var(--amber-dim);
     letter-spacing: 0.08em;
   }
@@ -80,62 +80,62 @@
   #logoBox {
     display: none;
     -webkit-flex-shrink: 0; flex-shrink: 0;
-    width: 12vh; height: 12vh;
+    width: 8.4vh; height: 8.4vh;
     margin-right: 2.5vw;
     -webkit-align-items: center; align-items: center;
     -webkit-justify-content: center; justify-content: center;
-    border-radius: 1.6vh;
+    border-radius: 1.12vh;
     position: relative; z-index: 60; /* sit above the LED dot overlay */
   }
   #logoBox.tile { background: #f4f1e8; }
   #logoBox img { max-width: 86%; max-height: 86%; display: block; }
   #airline {
     -webkit-flex: 1; flex: 1; min-width: 0;
-    font-size: 9vh;
+    font-size: 6.3vh;
     color: var(--white);
     letter-spacing: 0.04em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     line-height: 1;
   }
   #flight {
-    font-size: 5.5vh;
+    font-size: 3.85vh;
     color: var(--amber);
-    margin-top: 1vh;
+    margin-top: 0.7vh;
     letter-spacing: 0.1em;
   }
   #route {
     display: -webkit-flex; display: flex;
     -webkit-align-items: center; align-items: center;
-    margin-top: 3vh;
+    margin-top: 2.1vh;
   }
   .apt { min-width: 0; }
-  .apt .code { font-size: 22vh; line-height: 0.85; color: var(--amber); }
+  .apt .code { font-size: 15.4vh; line-height: 0.85; color: var(--amber); }
   .apt .city {
-    font-size: 4.4vh; color: var(--amber-dim);
+    font-size: 3.08vh; color: var(--amber-dim);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     max-width: 38vw;
   }
   .arrow {
-    font-size: 14vh; color: var(--cyan);
+    font-size: 9.8vh; color: var(--cyan);
     padding: 0 3vw; line-height: 1;
     -webkit-flex-shrink: 0; flex-shrink: 0;
   }
-  #noroute { font-size: 7vh; color: var(--amber-dim); margin-top: 3vh; display: none; }
+  #noroute { font-size: 4.9vh; color: var(--amber-dim); margin-top: 2.1vh; display: none; }
 
   #stats {
     display: -webkit-flex; display: flex;
-    margin-top: 4vh;
+    margin-top: 2.8vh;
     border-top: 2px solid #2a1d00;
-    padding-top: 2.5vh;
+    padding-top: 1.75vh;
   }
   .stat { -webkit-flex: 1; flex: 1; }
-  .stat .label { font-size: 3.4vh; color: var(--grey); letter-spacing: 0.15em; }
-  .stat .val { font-size: 7vh; color: var(--green); line-height: 1; white-space: nowrap; }
-  .stat .val small { font-size: 3.6vh; color: var(--grey); margin-left: 0.3vw; }
+  .stat .label { font-size: 2.38vh; color: var(--grey); letter-spacing: 0.15em; }
+  .stat .val { font-size: 4.9vh; color: var(--green); line-height: 1; white-space: nowrap; }
+  .stat .val small { font-size: 2.52vh; color: var(--grey); margin-left: 0.3vw; }
   .stat:nth-child(1) { -webkit-flex: 1.25; flex: 1.25; }
   .stat:nth-child(4) { -webkit-flex: 1.4; flex: 1.4; }
   #type { text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
-  #trend { font-size: 3.4vh; }
+  #trend { font-size: 2.38vh; }
   #trend.up { color: var(--green); }
   #trend.down { color: var(--red); }
 
@@ -145,11 +145,11 @@
     display: -webkit-flex; display: flex;
     -webkit-justify-content: space-between; justify-content: space-between;
     -webkit-align-items: center; align-items: center;
-    font-size: 3.4vh; color: var(--grey);
+    font-size: 2.38vh; color: var(--grey);
     letter-spacing: 0.08em;
   }
   #dots span {
-    display: inline-block; width: 1.4vh; height: 1.4vh; margin-right: 0.9vh;
+    display: inline-block; width: 0.98vh; height: 0.98vh; margin-right: 0.63vh;
     background: #2a1d00;
   }
   #dots span.on { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
@@ -163,8 +163,57 @@
     -webkit-justify-content: center; justify-content: center;
     text-align: center;
   }
-  #empty .big { font-size: 12vh; color: var(--amber); }
-  #empty .small { font-size: 4.5vh; color: var(--amber-dim); margin-top: 2vh; }
+  #empty .big { font-size: 8.4vh; color: var(--amber); }
+  #empty .small { font-size: 3.15vh; color: var(--amber-dim); margin-top: 1.4vh; }
+
+  /* ---------- PATH strip ---------- */
+  #path {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 30vh;
+    border-top: 2px solid #2a1d00;
+    padding: 2.2vh 4vw 2.4vh;
+    display: -webkit-flex; display: flex;
+    -webkit-transition: -webkit-transform 2s ease; transition: transform 2s ease;
+  }
+  #leave {
+    width: 28%;
+    -webkit-flex-shrink: 0; flex-shrink: 0;
+    padding-right: 3vw;
+    border-right: 2px solid #2a1d00;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: center; justify-content: center;
+  }
+  .plabel { font-size: 2.8vh; color: var(--grey); letter-spacing: 0.15em; }
+  #leaveBig { font-size: 9vh; line-height: 1; color: var(--green); margin: 0.6vh 0; white-space: nowrap; }
+  #leaveBig.now { color: var(--amber); }
+  #leaveBig.dim { color: var(--grey); font-size: 6vh; }
+  #leaveSub { font-size: 3.2vh; color: var(--amber-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #trains {
+    -webkit-flex: 1; flex: 1; min-width: 0;
+    padding-left: 3vw;
+    display: -webkit-flex; display: flex;
+  }
+  .dircol { -webkit-flex: 1; flex: 1; min-width: 0; margin-right: 2.5vw; }
+  .dircol:last-child { margin-right: 0; }
+  .trow {
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    font-size: 3.4vh; line-height: 1.25; margin-top: 0.8vh;
+    color: var(--white);
+  }
+  .trow .chip { width: 1.2vh; height: 3vh; margin-right: 0.8vw; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .trow .dest { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trow .mins { color: var(--amber); margin-left: 1vw; white-space: nowrap; }
+  .trow .go { font-size: 2.6vh; margin-left: 1vw; white-space: nowrap; text-align: right; color: var(--green); }
+  .trow .go.now { color: var(--amber); }
+  .trow.missed { opacity: 0.35; }
+  .trow.missed .go { color: var(--grey); }
+  .pnone { font-size: 3.2vh; color: var(--grey); margin-top: 1vh; }
+  #settings select {
+    width: 100%; background: #111; color: var(--amber);
+    border: 1px solid #3a2a00; font-family: inherit; font-size: 4.2vh;
+    padding: 0.6vh 1vw; -webkit-appearance: none; border-radius: 0;
+  }
 
   /* settings panel */
   #settings {
@@ -251,6 +300,18 @@
   </div>
 </div>
 
+<div id="path">
+  <div id="leave">
+    <div class="plabel" id="leaveLabel">GROVE ST &middot; LEAVE HOME</div>
+    <div id="leaveBig" class="glow dim">--</div>
+    <div id="leaveSub">Loading PATH times&hellip;</div>
+  </div>
+  <div id="trains">
+    <div class="dircol" id="colNY"><div class="plabel">TO NEW YORK</div></div>
+    <div class="dircol" id="colNJ"><div class="plabel">TO NEW JERSEY</div></div>
+  </div>
+</div>
+
 <div id="settings">
   <div class="box">
     <h2>FLIGHTWALL SETTINGS</h2>
@@ -259,12 +320,16 @@
       <div><label>LONGITUDE</label><input id="sLon" inputmode="decimal"></div>
     </div>
     <div class="row">
-      <div><label>RADIUS (MILES)</label><input id="sRad" inputmode="decimal"></div>
-      <div><label>MAX ALTITUDE (FT)</label><input id="sAlt" inputmode="numeric"></div>
-      <div><label>SECONDS PER PLANE</label><input id="sCycle" inputmode="numeric"></div>
+      <div><label>RADIUS MI</label><input id="sRad" inputmode="decimal"></div>
+      <div><label>MAX ALT FT</label><input id="sAlt" inputmode="numeric"></div>
+      <div><label>SEC / PLANE</label><input id="sCycle" inputmode="numeric"></div>
     </div>
-    <label>PLACE NAME (TOP-LEFT LABEL)</label><input id="sName">
-    <div class="hint">Tip: long-press a spot in Apple/Google Maps to copy its coordinates.</div>
+    <div class="row">
+      <div><label>PLACE NAME</label><input id="sName"></div>
+      <div><label>WALK MIN</label><input id="sWalk" inputmode="numeric"></div>
+      <div><label>TIMER FOR</label><select id="sDir"><option value="NY">NY TRAINS</option><option value="NJ">NJ TRAINS</option><option value="ALL">ANY TRAIN</option></select></div>
+    </div>
+    <div class="hint">WALK MIN = door to Grove St platform. Tip: long-press a spot in Apple/Google Maps to copy its coordinates.</div>
     <div class="btns">
       <button class="primary" id="bSave">SAVE</button>
       <button id="bLocate">USE MY LOCATION</button>
@@ -292,7 +357,9 @@
     radius: 6,         // miles
     maxAlt: 20000,     // ft; planes above this are ignored (cruising traffic)
     cycle: 8,          // seconds per plane
-    name: "JERSEY CITY"
+    name: "JERSEY CITY",
+    walk: 5,           // minutes from apartment door to the Grove St platform
+    pathDir: "NY"      // which trains the big "leave" timer is for: NY, NJ or ALL
   };
   var REFRESH_MS = 12000;
 
@@ -318,6 +385,8 @@
     } catch (e) {}
     cfg.lat = +cfg.lat; cfg.lon = +cfg.lon; cfg.radius = +cfg.radius;
     cfg.maxAlt = +cfg.maxAlt; cfg.cycle = Math.max(3, +cfg.cycle || 8);
+    cfg.walk = Math.max(0, isNaN(+cfg.walk) ? 5 : +cfg.walk);
+    if (cfg.pathDir !== "NJ" && cfg.pathDir !== "ALL") cfg.pathDir = "NY";
     return cfg;
   }
   function saveCfg(c) { try { localStorage.setItem("fw_cfg", JSON.stringify(c)); } catch (e) {} }
@@ -626,6 +695,118 @@
     cycleTimer = setInterval(next, cfg.cycle * 1000);
   }
 
+  // ---------- PATH departures (Grove Street) ----------
+  var PATH_STATION = "GRV";
+  var PATH_REFRESH_MS = 20000;
+  var BUFFER_SEC = 60;        // be on the platform a minute before the train
+  var pathTrains = [];        // { dir: "NY"|"NJ", dest, color, arrive (ms epoch) }
+  var pathOk = 0, pathErr = "";
+
+  var DEST_NAMES = { "33S": "33rd St", "WTC": "WTC", "HOB": "Hoboken",
+    "NWK": "Newark", "JSQ": "JSQ", "HAR": "Harrison" };
+  function shortDest(m) {
+    var h = String(m.headSign || "");
+    // some trains show combined head signs, e.g. "Journal Square via Hoboken"
+    if (/33rd/i.test(h)) return /hoboken/i.test(h) ? "33rd/HOB" : "33rd St";
+    if (/world trade/i.test(h)) return "WTC";
+    if (/journal/i.test(h)) return /hoboken/i.test(h) ? "JSQ/HOB" : "JSQ";
+    if (/newark/i.test(h)) return "Newark";
+    if (/hoboken/i.test(h)) return "Hoboken";
+    return DEST_NAMES[m.target] || h || m.target || "";
+  }
+
+  function refreshPath() {
+    if (!RELAY) { pathErr = "no relay set"; renderPath(); return; }
+    fetchJSON(RELAY + "/path?station=" + PATH_STATION, 8000).then(function (d) {
+      var now = Date.now(), list = [];
+      var dests = d.destinations || [];
+      for (var i = 0; i < dests.length; i++) {
+        var dir = /NY/i.test(dests[i].label || "") ? "NY" : "NJ";
+        var msgs = dests[i].messages || [];
+        for (var j = 0; j < msgs.length; j++) {
+          var m = msgs[j], sec = parseInt(m.secondsToArrival, 10);
+          if (isNaN(sec)) continue;
+          list.push({
+            dir: dir,
+            dest: shortDest(m),
+            color: "#" + String(m.lineColor || "888888").split(",")[0].replace(/[^0-9a-fA-F]/g, "").slice(0, 6),
+            arrive: now + sec * 1000
+          });
+        }
+      }
+      list.sort(function (a, b) { return a.arrive - b.arrive; });
+      pathTrains = list; pathOk = now; pathErr = "";
+      renderPath();
+    }, function (e) {
+      pathErr = (e && e.message) ? e.message : "failed";
+      renderPath();
+    });
+  }
+
+  // seconds until you must walk out the door to catch this train (negative = too late)
+  function slackSec(t) { return Math.floor((t.arrive - Date.now()) / 1000) - cfg.walk * 60 - BUFFER_SEC; }
+  function fmtClock(ms) {
+    var d = new Date(ms), h = d.getHours(), m = d.getMinutes();
+    return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function renderPath() {
+    var now = Date.now();
+    // drop trains that have already left
+    var live = [];
+    for (var i = 0; i < pathTrains.length; i++) if (pathTrains[i].arrive > now - 30000) live.push(pathTrains[i]);
+    pathTrains = live;
+
+    // columns
+    ["NY", "NJ"].forEach(function (dir) {
+      var col = $(dir === "NY" ? "colNY" : "colNJ");
+      var html = '<div class="plabel">' + (dir === "NY" ? "TO NEW YORK" : "TO NEW JERSEY") + '</div>';
+      var n = 0;
+      for (var k = 0; k < pathTrains.length && n < 3; k++) {
+        var t = pathTrains[k];
+        if (t.dir !== dir) continue;
+        n++;
+        var mins = Math.max(0, Math.round((t.arrive - now) / 60000));
+        var sl = slackSec(t), go, cls = "trow";
+        if (sl < 0) { go = "MISSED"; cls += " missed"; }
+        else if (sl < 60) { go = '<span class="now">GO NOW</span>'; }
+        else go = "LEAVE " + Math.floor(sl / 60) + "m";
+        html += '<div class="' + cls + '"><span class="chip" style="background:' + esc(t.color) + '"></span>' +
+          '<span class="dest">' + esc(t.dest.toUpperCase()) + '</span>' +
+          '<span class="mins">' + (mins < 1 ? "NOW" : mins + "m") + '</span>' +
+          '<span class="go' + (sl >= 0 && sl < 60 ? " now" : "") + '">' + go + '</span></div>';
+      }
+      if (!n) html += '<div class="pnone">' + (pathOk ? "No trains reported" : (pathErr ? "PATH data unavailable" : "Loading\u2026")) + '</div>';
+      col.innerHTML = html;
+    });
+
+    // big "leave" timer: first catchable train in the chosen direction
+    var big = $("leaveBig"), sub = $("leaveSub");
+    var label = cfg.pathDir === "NY" ? "NY TRAIN" : (cfg.pathDir === "NJ" ? "NJ TRAIN" : "TRAIN");
+    setText("leaveLabel", "LEAVE HOME FOR NEXT " + label);
+    var pick = null;
+    for (var p = 0; p < pathTrains.length; p++) {
+      var tr = pathTrains[p];
+      if (cfg.pathDir !== "ALL" && tr.dir !== cfg.pathDir) continue;
+      if (slackSec(tr) >= 0) { pick = tr; break; }
+    }
+    if (!pick) {
+      big.className = "glow dim";
+      big.textContent = pathOk ? "NO TRAINS" : "--";
+      sub.textContent = pathErr ? ("PATH: " + pathErr) : (pathOk ? "None catchable right now \u00b7 " + cfg.walk + " min walk" : "Loading PATH times\u2026");
+      return;
+    }
+    var s = slackSec(pick);
+    if (s < 60) { big.className = "glow now"; big.textContent = "GO NOW"; }
+    else {
+      var mm = Math.floor(s / 60), ss = s % 60;
+      big.className = "glow";
+      big.textContent = mm >= 10 ? ("IN " + mm + " MIN") : (mm + ":" + (ss < 10 ? "0" : "") + ss);
+    }
+    sub.textContent = fmtClock(pick.arrive) + " \u00b7 " + pick.dest.toUpperCase();
+  }
+
   // ---------- Clock + header ----------
   function tick() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
@@ -641,6 +822,8 @@
     var s = shifts[si];
     $("stage").style.webkitTransform = "translate(" + s[0] + "px," + s[1] + "px)";
     $("stage").style.transform = "translate(" + s[0] + "px," + s[1] + "px)";
+    $("path").style.webkitTransform = "translate(" + s[0] + "px," + s[1] + "px)";
+    $("path").style.transform = "translate(" + s[0] + "px," + s[1] + "px)";
   }, 90000);
 
   // ---------- Settings ----------
@@ -648,6 +831,7 @@
     $("sLat").value = cfg.lat; $("sLon").value = cfg.lon;
     $("sRad").value = cfg.radius; $("sAlt").value = cfg.maxAlt;
     $("sCycle").value = cfg.cycle; $("sName").value = cfg.name;
+    $("sWalk").value = cfg.walk; $("sDir").value = cfg.pathDir;
     $("settings").className = "open";
   }
   function closeSettings() { $("settings").className = ""; }
@@ -674,14 +858,15 @@
     var n = {
       lat: parseFloat($("sLat").value), lon: parseFloat($("sLon").value),
       radius: parseFloat($("sRad").value), maxAlt: parseFloat($("sAlt").value),
-      cycle: parseFloat($("sCycle").value), name: $("sName").value
+      cycle: parseFloat($("sCycle").value), name: $("sName").value,
+      walk: parseFloat($("sWalk").value), pathDir: $("sDir").value
     };
     if (isNaN(n.lat) || isNaN(n.lon)) { $("sLat").focus(); return; }
     for (var k in n) if (n[k] !== "" && !(typeof n[k] === "number" && isNaN(n[k]))) cfg[k] = n[k];
     saveCfg(cfg);
     cfg = loadCfg();
     closeSettings(); header(); startCycle();
-    planes = []; cur = 0; render(false); refresh();
+    planes = []; cur = 0; render(false); refresh(); renderPath();
   });
   $("bLocate").addEventListener("click", function () {
     if (!navigator.geolocation) return;
@@ -706,6 +891,9 @@
   setInterval(refresh, REFRESH_MS);
   setInterval(function () { if (lastOk) updateStatus(); }, 5000);
   startCycle();
+  refreshPath();
+  setInterval(refreshPath, PATH_REFRESH_MS);
+  setInterval(renderPath, 1000);
 
   // Reload once a day so a long-running Safari tab stays healthy
   setTimeout(function () { window.location.reload(); }, 24 * 3600 * 1000);
