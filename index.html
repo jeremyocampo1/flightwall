@@ -326,10 +326,10 @@
     </div>
     <div class="row">
       <div><label>PLACE NAME</label><input id="sName"></div>
-      <div><label>WALK MIN</label><input id="sWalk" inputmode="numeric"></div>
+      <div><label>DOOR&rarr;TRAIN MIN</label><input id="sWalk" inputmode="numeric"></div>
       <div><label>TIMER FOR</label><select id="sDir"><option value="NY">NY TRAINS</option><option value="NJ">NJ TRAINS</option><option value="ALL">ANY TRAIN</option></select></div>
     </div>
-    <div class="hint">WALK MIN = door to Grove St platform. Tip: long-press a spot in Apple/Google Maps to copy its coordinates.</div>
+    <div class="hint">DOOR&rarr;TRAIN MIN = total time from your door to the Grove St platform. Tip: long-press a spot in Apple/Google Maps to copy its coordinates.</div>
     <div class="btns">
       <button class="primary" id="bSave">SAVE</button>
       <button id="bLocate">USE MY LOCATION</button>
@@ -358,7 +358,7 @@
     maxAlt: 20000,     // ft; planes above this are ignored (cruising traffic)
     cycle: 8,          // seconds per plane
     name: "JERSEY CITY",
-    walk: 5,           // minutes from apartment door to the Grove St platform
+    walk: 10,          // total minutes from apartment door to standing on the Grove St platform
     pathDir: "NY"      // which trains the big "leave" timer is for: NY, NJ or ALL
   };
   var REFRESH_MS = 12000;
@@ -385,7 +385,7 @@
     } catch (e) {}
     cfg.lat = +cfg.lat; cfg.lon = +cfg.lon; cfg.radius = +cfg.radius;
     cfg.maxAlt = +cfg.maxAlt; cfg.cycle = Math.max(3, +cfg.cycle || 8);
-    cfg.walk = Math.max(0, isNaN(+cfg.walk) ? 5 : +cfg.walk);
+    cfg.walk = Math.max(0, isNaN(+cfg.walk) ? 10 : +cfg.walk);
     if (cfg.pathDir !== "NJ" && cfg.pathDir !== "ALL") cfg.pathDir = "NY";
     return cfg;
   }
@@ -698,7 +698,7 @@
   // ---------- PATH departures (Grove Street) ----------
   var PATH_STATION = "GRV";
   var PATH_REFRESH_MS = 20000;
-  var BUFFER_SEC = 60;        // be on the platform a minute before the train
+  var BUFFER_SEC = 0;         // WALK MIN already covers the whole door-to-platform trip
   var pathTrains = [];        // { dir: "NY"|"NJ", dest, color, arrive (ms epoch) }
   var pathOk = 0, pathErr = "";
 
